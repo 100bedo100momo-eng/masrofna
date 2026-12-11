@@ -1,0 +1,11 @@
+{
+  "transactions": [
+    {"id":"g1","kind":"income","amountCents":500000,"date":"2026-01-01","note":"مرتب","personId":"person1","incomeType":"salary","createdAt":"2026-01-01T08:00:00.000Z"},
+    {"id":"g2","kind":"expense","amountCents":12345,"date":"2026-01-05","note":"فاتورة كهربا","personId":"person1","categoryId":"electricity","source":"house","createdAt":"2026-01-05T08:00:00.000Z"},
+    {"id":"g3","kind":"expense","amountCents":2500,"date":"2026-01-10","note":"دواء","personId":"person1","categoryId":"medicine","source":"pocket","createdAt":"2026-01-10T08:00:00.000Z"},
+    {"id":"g4","kind":"expense","amountCents":5000,"date":"2026-01-12","note":"بنزين","personId":"person2","categoryId":"fuel","source":"pocket","exceptional":true,"createdAt":"2026-01-12T08:00:00.000Z"},
+    {"id":"g5","kind":"settlement","amountCents":1000,"date":"2026-01-20","note":"تسوية","personId":"person1","settlementFor":"person1","createdAt":"2026-01-20T08:00:00.000Z"},
+    {"id":"g6","kind":"expense","amountCents":1000,"date":"2026-01-25","note":"تصليح طارئ","personId":"person2","categoryId":"maintenance","source":"house","exceptional":true,"createdAt":"2026-01-25T08:00:00.000Z"}
+  ],
+  "expected": {"income":500000,"householdExpenses":13345,"pocketExpenses":{"person1":2500,"person2":5000},"settlements":{"person1":1000,"person2":0},"houseBalance":486655,"receivable":{"person1":1500,"person2":5000},"totalExpense":20845,"net":479155,"exceptional":6000,"topSpender":"person1"}
+}
