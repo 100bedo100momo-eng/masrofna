@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "مصروفنا", "slug": "masrofna", "version": "1.0.0", "orientation": "portrait", "userInterfaceStyle": "dark", "scheme": "masrofna", "icon":"./assets/icon.png", "updates":{"enabled":false}, "splash":{"image":"./assets/splash.png","resizeMode":"contain","backgroundColor":"#F2E8D5"},
+    "newArchEnabled": true,
+    "plugins": ["expo-router", "expo-sqlite", "expo-secure-store", "expo-local-authentication", ["expo-image-picker", {"photosPermission":"لإضافة صورة إيصال إلى المصروف","cameraPermission":"لتصوير إيصال المصروف"}], ["expo-splash-screen", {"backgroundColor":"#F2E8D5","image":"./assets/splash.png","imageWidth":180}], "expo-font"],
+    "android": {"package":"com.masrofna.homebudget", "versionCode":1, "permissions":["CAMERA","READ_MEDIA_IMAGES"]},
+    "experiments":{"typedRoutes":true}, "assetBundlePatterns":["**/*"], "androidStatusBar":{"backgroundColor":"#1F1812","barStyle":"light-content"}
+  }
+}
