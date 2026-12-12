@@ -1,0 +1,10 @@
+import { AppStateData, AuditEntry, Category, Person, Transaction } from './types';
+function mergeEntities<T extends {id:string;updatedAt?:string}>(remote:T[],local:T[]):T[]{const map=new Map(remote.map(x=>[x.id,x]));for(const incoming of local){const existing=map.get(incoming.id);if(!existing||Date.parse(incoming.updatedAt??'')>Date.parse(existing.updatedAt??''))map.set(incoming.id,incoming);}return [...map.values()];}
+export const toCloudData=(data:AppStateData):AppStateData=>({...data,settings:{darkMode:true,pinEnabled:false,biometricEnabled:false}});
+export function mergeCloudData(remote:AppStateData,local:AppStateData):AppStateData{
+ const auditMap=new Map<string,AuditEntry>();for(const entry of [...remote.audit,...local.audit])if(!auditMap.has(entry.id))auditMap.set(entry.id,entry);const audit=[...auditMap.values()];
+ const latestEvent=new Map<string,AuditEntry>();for(const event of audit){const previous=latestEvent.get(event.transactionId);if(!previous||Date.parse(event.at)>Date.parse(previous.at))latestEvent.set(event.transactionId,event);}
+ const transactions=new Map<string,Transaction>();for(const t of remote.transactions)transactions.set(t.id,t);for(const t of local.transactions){const previous=transactions.get(t.id);if(!previous||Date.parse(t.updatedAt??t.createdAt)>Date.parse(previous.updatedAt??previous.createdAt))transactions.set(t.id,t);}
+ for(const [id,event] of latestEvent){if(event.action==='deleted'){transactions.delete(id);continue;}if(event.action==='edited'&&event.after)transactions.set(id,event.after);else if(event.action==='created'&&event.after&&!transactions.has(id))transactions.set(id,event.after);}
+ const people=mergeEntities<Person>(remote.people,local.people);const categories=mergeEntities<Category>(remote.categories,local.categories);return {...remote,people,categories,transactions:[...transactions.values()].sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)),audit: audit.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)),settings:local.settings,setupComplete:remote.setupComplete||local.setupComplete};
+}
